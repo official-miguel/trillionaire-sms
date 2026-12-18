@@ -10,9 +10,10 @@ const config: NextConfig = {
     return [{ source: '/api/:path*', destination: `${API_URL}/:path*` }];
   },
   poweredByHeader: false,
-  // Self-contained build for the Docker image (only affects `next build`)
-  output: 'standalone',
-  outputFileTracingRoot: path.join(__dirname, '../../'),
+  // Self-contained build for the Docker image only; Vercel uses its own output.
+  ...(process.env.VERCEL
+    ? {}
+    : { output: 'standalone' as const, outputFileTracingRoot: path.join(__dirname, '../../') }),
 };
 
 export default config;
